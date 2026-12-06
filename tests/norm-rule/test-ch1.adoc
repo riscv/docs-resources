@@ -283,6 +283,69 @@ Description-3::
 [[norm:description-list:anchors-in-items:item3]]
 Item 3
 
+=== Chapter 1.8 - Tagging Blocks
+
+// PASSES - Tag includes the delimiters and attribute lines, and the code as is
+[[norm:listing]]
+[source,c]
+----
+x = a << b; // <<not-a-reference>> {ge}
+----
+
+// PASSES - Attribute lines can have blank lines between them and the block
+[[norm:listing-blank-line]]
+[source,c]
+
+----
+y = 1;
+----
+
+// PASSES - A styled open block is a listing block
+[[norm:styled-open-block]]
+[source,sail]
+--
+let a = 1;
+
+let b = 2;
+--
+
+// PASSES - Tag includes the blocks attached to the last item
+[[norm:list-with-attached-block]]
+* Item 1
+* Item 2
++
+----
+code in item 2
+----
+
+// PASSES - Tag only includes the term, since the code is not part of the list
+[[norm:term-then-code]]
+Operation::
+[source,sail]
+--
+let c = 3;
+--
+
+// PASSES - Nested tables keep their separators
+[[norm:nested-table]]
+[cols="1a,1"]
+|===
+|
+!===
+!Inner 1 !Inner 2
+!===
+|Outer
+|===
+
+// PASSES - A "#" in an entity does not end an inline tag
+Entity [#norm:entity-in-inline]#vmv&#60;nr&#62;r.v copies# outside.
+
+// PASSES - The cross reference gets the text of the section
+[#norm:section-xref]#See <<sec-blocks>>.#
+
+[[sec-blocks]]
+==== Chapter 1.8.1 - A Section With A Title
+
 == Chapter 2 - Implementation-Defined Behaviors
 
 [[norm:boolean]]

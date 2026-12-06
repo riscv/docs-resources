@@ -14,11 +14,11 @@
         },
         "chapter_name": {
           "type": "string",
-          "description": "Title of the chapter in the standards document that contains the tag"
+          "description": "AsciiDoc source of the title of the chapter in the standards document that contains the tag"
         },
         "text": {
           "type": "string",
-          "description": "Text of the tag in the standards document"
+          "description": "AsciiDoc source of the tag in the standards document, from the tags.rb backend"
         },
         "tag_filename": {
           "type": "string",

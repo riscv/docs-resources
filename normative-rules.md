@@ -27,7 +27,7 @@ RISC-V International standards are written in an open-source markup language kno
 Each tag (tag = anchored section of normative text) is one normative rule, and the rule's name is the tag's anchor name without the `norm:` prefix. There is no separate definition of normative rules and no mapping between normative rules and tags, so one normative rule never spans several tags and one tag never holds several normative rules. When a sentence states several behaviors at once, tag it once and name the tag for all of them. For example, one tag named `norm:andi_ori_xori_op` covers:<br>
 `ANDI, ORI, XORI are logical operations that perform bitwise AND, OR, and XOR on register rs1 and the sign-extended 12-bit immediate and place the result in rd.`
 
-This repository contains a Python script (`tools/create_normative_rules.py`) that reads the tags extracted from a standard and creates the canonical list of normative rules for that standard. This script can output these normative rules in formats suitable for both human-friendly and machine-readable formats.
+This repository contains a Python script (`tools/create_normative_rules.py`) that reads the tags extracted from a standard and creates the canonical list of normative rules for that standard. It writes the rules as JSON for tools and as AsciiDoc that Asciidoctor converts to HTML. The text of each rule is the AsciiDoc source of its tag (see `tools/README.md`).
 
 ## AsciiDoc Anchor Background
 
@@ -62,7 +62,7 @@ If you'd like to get more detailed AsciiDoc information on anchors, please read:
 * How to make cross-references: https://docs.asciidoctor.org/asciidoc/latest/macros/xref/
 * How to create anchors: https://docs.asciidoctor.org/asciidoc/latest/attributes/id/
 
-If you'd like to see detailed AsciiDoc examples of tagging cases, see https://github.com/riscv/docs-resources/blob/main/tests/norm-rule/test.adoc.
+If you'd like to see detailed AsciiDoc examples of tagging cases, see https://github.com/riscv/docs-resources/blob/main/tests/norm-rule/test-ch1.adoc.
 
 ## Using AsciiDoc Anchors to Tag Normative Rules
 1. Tagging entire paragraph, entire table, entire unordered/ordered/description list
