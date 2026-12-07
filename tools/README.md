@@ -11,7 +11,7 @@ Three pieces make the normative rules of a standards document:
    - Anchors are removed, so the text does not define IDs.
    - A cross reference without text, such as `<<foo>>`, gets the text that the document shows for it, such as "Section 2.3".
    - Each table gets its cell separator, so that it does not change in an AsciiDoc table cell.
-2. `create_normative_rules.py` reads the tag files and writes the normative rules as JSON (`-j`, the default) or as AsciiDoc (`--adoc`). Every tag is one normative rule. The rule name is the tag name without the `norm:` prefix. The JSON output conforms to `schemas/norm-rules-schema.json`. The AsciiDoc output has one table for each chapter.
+2. `create_normative_rules.py` reads the tag files and writes the normative rules as JSON (`-j`, the default) or as AsciiDoc (`--adoc`). Every tag is one normative rule. The rule name is the tag name without the `norm:` prefix. The JSON output conforms to `schemas/norm-rules-schema.json`. The AsciiDoc output follows the section structure of the documents, with one table of rules for each section.
 3. Asciidoctor converts the AsciiDoc output to HTML. Use the `converters/external_xrefs.rb` extension, so that the cross references in the rule text link to the standards document. Also use the extensions of the standards document, such as its inline macros.
 
 Other tools can show the rule text in the same way. For example, they can put the text in an AsciiDoc table cell that sets the `external-xrefs-url` attribute.

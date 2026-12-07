@@ -1,0 +1,33 @@
+{
+  "tags": {
+    "admonition:ok-inline": "Normative text outside any admonition.",
+    "admonition:bad-paragraph-note": "Inline tag in a paragraph admonition.",
+    "admonition:bad-entire-note": "[NOTE]\n====\nAn anchor on the line above an admonition tags the admonition itself.\n====",
+    "admonition:bad-paragraph-in-block": "A tagged paragraph in a delimited admonition of another type.",
+    "admonition:bad-list-item-in-block": "A tagged list item in an admonition.",
+    "admonition:bad-inline-anchor": "",
+    "admonition:ok-paragraph": "A tagged paragraph outside any admonition."
+  },
+  "sections": {
+    "title": "",
+    "id": "",
+    "children": [
+      {
+        "title": "Chapter 1",
+        "id": "_chapter_1",
+        "level": 1,
+        "children": [],
+        "tags": [
+          "admonition:ok-inline",
+          "admonition:bad-paragraph-note",
+          "admonition:bad-entire-note",
+          "admonition:bad-paragraph-in-block",
+          "admonition:bad-list-item-in-block",
+          "admonition:bad-inline-anchor",
+          "admonition:ok-paragraph"
+        ]
+      }
+    ],
+    "tags": []
+  }
+}

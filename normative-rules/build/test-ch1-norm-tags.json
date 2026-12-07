@@ -1,0 +1,276 @@
+{
+  "tags": {
+    "norm:inline": "inside inline",
+    "norm:inline-with-hash": "+includes a hash # symbol.+",
+    "norm:extension-dependency": "The F extensions depends on the Zicsr extension.",
+    "norm:all-bases": "Everyone loves RISC-V!",
+    "norm:clarification-without-text": "isn't clear enough.",
+    "norm:clarification-with-text": "also isn't clear enough.",
+    "norm:cat-colors": "Cats come in many colors.",
+    "norm:cat-claws": "This kind of animal has claws.",
+    "norm:paragraph:no-inline-anchors": "Paragraph without inline anchors",
+    "norm:paragraph:inline-anchors:entire": "Paragraph with inline anchor and something.",
+    "norm:paragraph:inline-anchors:inline-anchor": "inline anchor",
+    "norm:paragraph:tag_with_newlines": "Here's the first line.\nHere's the second line.",
+    "norm:def": "This paragraph has two tags but we only ever get a tag for norm:def.",
+    "norm:formulae": "This paragraph looks like a formulae to Excel because it has this < sign in it.\nMake sure this gets written as a string, not a formulae in the XLSX or else it will create an error in Excel.",
+    "norm:bold": "*ABC* is a n**et**work - Bold is removed by tags backend so I don't see it",
+    "norm:italics": "Let's have _fun_ to__day__ - Italics is removed by tags backend so I don't see it",
+    "norm:superscript": "both 2^32^ and ^32^ work",
+    "norm:subscript": "both ~log~ and log~2~ work",
+    "norm:inline-underline": "+ABC [.underline]#inside tag# GHI+",
+    "norm:paragraph-underline": "Paragraph [.underline]#underlined# outside.",
+    "norm:standalone_ampersand": "ABC & DEF",
+    "norm:unicode_name": "DEF &ge; GHI",
+    "norm:unicode_decimal_value": "GHI &#8805; JKL",
+    "norm:unicode_hexadecimal_value": "JKL &#x2265; MNO",
+    "norm:unicode_char": "MNO ≥ PQR",
+    "norm:macro_call": "200 &#8805; 100",
+    "norm:attribute_in_formatting": "*&#8805;* and _&#8805;_",
+    "norm:attribute_with_hyperlink": "It isn't 100, it's &#8805; <<norm:superscript>>",
+    "norm:attribute_undefined": "200 {no-such-attribute} 100",
+    "norm:hyperlink1": "ABC <<norm:superscript>> DEF",
+    "norm:hyperlink2": "DEF <<norm:superscript,custom text>> GHI",
+    "norm:hyperlink3": "ABC <<non-norm-anchor>> DEF",
+    "norm:hyperlink4": "DEF <<non-norm-anchor,custom text>> GHI",
+    "norm:hyperlink5": "GHI <<norm:superscript>> and <<norm:subscript>> JKL",
+    "norm:hyperlink6": "JKL <<norm:superscript ,hello>> and <<norm:subscript, goodbye>> MNO",
+    "norm:paragraph_hyperlink1": "A paragraph tag with ABC <<norm:superscript>> DEF.",
+    "norm:paragraph_hyperlink2": "A paragraph tag with ABC <<non-norm-anchor>> DEF.",
+    "norm:paragraph_hyperlink3": "A paragraph tag with DEF <<non-norm-anchor,custom text>> GHI.",
+    "norm:table:no-anchors-in-cells:entire-table": "[cols=\"1,1\",separator=|]\n|===\n|Header 1|Header 2\n\n|Cell in column 1, row 1 |Cell in column 2, row 1\n|Cell in column 1, row 2 |Cell in column 2, row 2\n|===",
+    "norm:table:anchors-in-cells:entire-table": "[separator=|]\n|===\n\n// PASSES\n| WITH anchor\n| WITHOUT anchor\n|===",
+    "norm:table:anchors-in-cells:entire-table-tagged:cell": "WITH anchor",
+    "norm:table:anchors-in-cells:entire-table-not-tagged:cell": "ABC DEF",
+    "norm:table:many-rows": "[cols=\"1,1\",separator=|]\n|===\n|Name|Color\n\n|Roses|Red\n|Violets|Blue\n|Name1|Color1\n|Name2|Color2\n|Name3|Color3\n|Name4|Color4\n|Name5|Color5\n|Name6|Color6\n|Name7|Color7\n|Name8|Color8\n|Name9|Color9\n|Name10|Color10\n|Name11|Color11\n|Name12|Color12\n|Name13|Color13\n|Name14|Color14\n|===",
+    "norm:table:single-char-cells": "[separator=|]\n|===\n|X1|X2\n\n| A|B\n|C| D\n|===",
+    "norm:table:column-first-order": "[options=\"header\",separator=|]\n|===\n|ColA|ColB\n|0 +\n1\n|Off +\nOn\n|===",
+    "norm:unordered-list:no-anchors-in-items:entire-list": "* Item A\n* Item B\n* Item C",
+    "norm:unordered-list:anchors-in-items:entire-list": "* Item 1\n* Item 2\n* Item 3",
+    "norm:unordered-list:anchors-in-items:item1": "Item 1",
+    "norm:unordered-list:anchors-in-items:item2": "Item 2",
+    "norm:unordered-list:multiple-levels": "* Zca and not F\n* Zca, Zcf and F (but not D) is specified (RV32 only)\n* Zca, Zcf and Zcd if D is specified (RV32 only)\n** this configuration excludes Zcmp, Zcmt\n* Zca, Zcd if D is specified (RV64 only)\n** this configuration excludes Zcmp, Zcmt",
+    "norm:ordered-list:no-anchors-in-items:entire-list": ". Item A\n. Item B\n. Item C",
+    "norm:ordered-list:anchors-in-items:entire-list": ". Item 1\n. Item 2\n. Item 3",
+    "norm:ordered-list:anchors-in-items:item1": "Item 1",
+    "norm:ordered-list:anchors-in-items:item2": "Item 2",
+    "norm:description-list:no-anchors-in-items:entire-list": "Description-A::\nItem A\n\nDescription-B:: Item B\n\nDescription-C::\nItem C",
+    "norm:description-list:anchors-in-items:entire-list": "Description-1::",
+    "norm:description-list:anchors-in-items:item1": "Item 1",
+    "norm:description-list:anchors-in-items:item3": "Item 3",
+    "norm:listing": "[source,c]\n----\nx = a << b; // <<not-a-reference>> {ge}\n----",
+    "norm:listing-blank-line": "[source,c]\n----\ny = 1;\n----",
+    "norm:styled-open-block": "[source,sail]\n--\nlet a = 1;\n\nlet b = 2;\n--",
+    "norm:list-with-attached-block": "* Item 1\n* Item 2\n+\n----\ncode in item 2\n----",
+    "norm:term-then-code": "Operation::",
+    "norm:nested-table": "[cols=\"1a,1\",separator=|]\n|===\n|\n[separator=!]\n!===\n!Inner 1 !Inner 2\n!===\n|Outer\n|===",
+    "norm:entity-in-inline": "vmv&#60;nr&#62;r.v copies",
+    "norm:section-xref": "See <<sec-blocks,Chapter 1.8.1 - A Section With A Title>>.",
+    "norm:boolean": "This is a boolean.",
+    "norm:bit": "This is a bit.",
+    "norm:byte": "This is a byte.",
+    "norm:hword": "This is a half-word (16 bits).",
+    "norm:word": "This is a word (32 bits).",
+    "norm:dword": "This is a double-word (64 bits).",
+    "norm:boolean-context": "Here's some context for the boolean.",
+    "norm:uint6": "This is a 6-bit unsigned integer.",
+    "norm:uint32": "This is a 32-bit unsigned integer. Should be 0 to &lt; 2^32^-1. Need to use inline anchor to see superscript.",
+    "norm:int64": "This is a 64-bit signed integer.",
+    "norm:int2": "This is a 2-bit signed integer.",
+    "norm:uint-1to100": "This is an unsigned integer in the range of 1 to 100.",
+    "norm:uint-4to8": "This is an unsigned integer in the range of 4 to 8.",
+    "norm:list-str": "[cols=\"1,1\",separator=|]\n|===\n| Name | Description\n\n|ABC | Letters \"ABC\"\n|DEF | Letters \"DEF\"\n|GHI | Letters \"GHI\"\n|===",
+    "norm:list-int": "This is a list with values 1, 2 and 4.",
+    "norm:foobar-ch1": "This is the Ch1 part of the foobar normative rule.",
+    "norm:array": "Can have up to 29 performance counters. Reading an unimplemented performance counter either\nreturns a value or raises an illegal instruction exception, depending on the implementation.",
+    "norm:satp_asid_warl_asidlen": "The `satp.ASID` CSR field width is specified by the ASIDLEN parameter value."
+  },
+  "sections": {
+    "title": "",
+    "id": "",
+    "children": [
+      {
+        "title": "Chapter 1",
+        "id": "_chapter_1",
+        "level": 1,
+        "children": [
+          {
+            "title": "Chapter 1.1 - Inline Tagging",
+            "id": "_chapter_1_1_inline_tagging",
+            "level": 2,
+            "children": [],
+            "tags": [
+              "norm:inline",
+              "norm:inline-with-hash",
+              "norm:extension-dependency",
+              "norm:all-bases",
+              "norm:clarification-without-text",
+              "norm:clarification-with-text",
+              "norm:cat-colors",
+              "norm:cat-claws"
+            ]
+          },
+          {
+            "title": "Chapter 1.2 - Paragraph Tagging",
+            "id": "_chapter_1_2_paragraph_tagging",
+            "level": 2,
+            "children": [],
+            "tags": [
+              "norm:paragraph:no-inline-anchors",
+              "norm:paragraph:inline-anchors:entire",
+              "norm:paragraph:inline-anchors:inline-anchor",
+              "norm:paragraph:tag_with_newlines",
+              "norm:def",
+              "norm:formulae"
+            ]
+          },
+          {
+            "title": "Chapter 1.3 - AsciiDoc Formatting",
+            "id": "_chapter_1_3_asciidoc_formatting",
+            "level": 2,
+            "children": [],
+            "tags": [
+              "norm:bold",
+              "norm:italics",
+              "norm:superscript",
+              "norm:subscript",
+              "norm:inline-underline",
+              "norm:paragraph-underline",
+              "norm:standalone_ampersand",
+              "norm:unicode_name",
+              "norm:unicode_decimal_value",
+              "norm:unicode_hexadecimal_value",
+              "norm:unicode_char",
+              "norm:macro_call",
+              "norm:attribute_in_formatting",
+              "norm:attribute_with_hyperlink",
+              "norm:attribute_undefined",
+              "norm:hyperlink1",
+              "norm:hyperlink2",
+              "norm:hyperlink3",
+              "norm:hyperlink4",
+              "norm:hyperlink5",
+              "norm:hyperlink6",
+              "norm:paragraph_hyperlink1",
+              "norm:paragraph_hyperlink2",
+              "norm:paragraph_hyperlink3"
+            ]
+          },
+          {
+            "title": "Chapter 1.4 - Table Tagging",
+            "id": "_chapter_1_4_table_tagging",
+            "level": 2,
+            "children": [],
+            "tags": [
+              "norm:table:no-anchors-in-cells:entire-table",
+              "norm:table:anchors-in-cells:entire-table",
+              "norm:table:anchors-in-cells:entire-table-tagged:cell",
+              "norm:table:anchors-in-cells:entire-table-not-tagged:cell",
+              "norm:table:many-rows",
+              "norm:table:single-char-cells",
+              "norm:table:column-first-order"
+            ]
+          },
+          {
+            "title": "Chapter 1.5 - Tagging Unordered Lists",
+            "id": "_chapter_1_5_tagging_unordered_lists",
+            "level": 2,
+            "children": [],
+            "tags": [
+              "norm:unordered-list:no-anchors-in-items:entire-list",
+              "norm:unordered-list:anchors-in-items:entire-list",
+              "norm:unordered-list:anchors-in-items:item1",
+              "norm:unordered-list:anchors-in-items:item2",
+              "norm:unordered-list:multiple-levels"
+            ]
+          },
+          {
+            "title": "Chapter 1.6 - Tagging Ordered Lists",
+            "id": "_chapter_1_6_tagging_ordered_lists",
+            "level": 2,
+            "children": [],
+            "tags": [
+              "norm:ordered-list:no-anchors-in-items:entire-list",
+              "norm:ordered-list:anchors-in-items:entire-list",
+              "norm:ordered-list:anchors-in-items:item1",
+              "norm:ordered-list:anchors-in-items:item2"
+            ]
+          },
+          {
+            "title": "Chapter 1.7 - Tagging Description Lists",
+            "id": "_chapter_1_7_tagging_description_lists",
+            "level": 2,
+            "children": [],
+            "tags": [
+              "norm:description-list:no-anchors-in-items:entire-list",
+              "norm:description-list:anchors-in-items:entire-list",
+              "norm:description-list:anchors-in-items:item1",
+              "norm:description-list:anchors-in-items:item3"
+            ]
+          },
+          {
+            "title": "Chapter 1.8 - Tagging Blocks",
+            "id": "_chapter_1_8_tagging_blocks",
+            "level": 2,
+            "children": [
+              {
+                "title": "Chapter 1.8.1 - A Section With A Title",
+                "id": "sec-blocks",
+                "level": 3,
+                "children": [],
+                "tags": []
+              }
+            ],
+            "tags": [
+              "norm:listing",
+              "norm:listing-blank-line",
+              "norm:styled-open-block",
+              "norm:list-with-attached-block",
+              "norm:term-then-code",
+              "norm:nested-table",
+              "norm:entity-in-inline",
+              "norm:section-xref"
+            ]
+          }
+        ],
+        "tags": []
+      },
+      {
+        "title": "Chapter 2 - Implementation-Defined Behaviors",
+        "id": "_chapter_2_implementation_defined_behaviors",
+        "level": 1,
+        "children": [
+          {
+            "title": "Chapter 2.1 - WARL",
+            "id": "_chapter_2_1_warl",
+            "level": 2,
+            "children": [],
+            "tags": [
+              "norm:satp_asid_warl_asidlen"
+            ]
+          }
+        ],
+        "tags": [
+          "norm:boolean",
+          "norm:bit",
+          "norm:byte",
+          "norm:hword",
+          "norm:word",
+          "norm:dword",
+          "norm:boolean-context",
+          "norm:uint6",
+          "norm:uint32",
+          "norm:int64",
+          "norm:int2",
+          "norm:uint-1to100",
+          "norm:uint-4to8",
+          "norm:list-str",
+          "norm:list-int",
+          "norm:foobar-ch1",
+          "norm:array"
+        ]
+      }
+    ],
+    "tags": []
+  }
+}

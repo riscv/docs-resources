@@ -1,0 +1,5 @@
+asciidoctor: ERROR: Tag 'admonition:bad-paragraph-note' is in an admonition, which is non-normative
+asciidoctor: ERROR: Tag 'admonition:bad-entire-note' is in an admonition, which is non-normative
+asciidoctor: ERROR: Tag 'admonition:bad-paragraph-in-block' is in an admonition, which is non-normative
+asciidoctor: ERROR: Tag 'admonition:bad-list-item-in-block' is in an admonition, which is non-normative
+asciidoctor: ERROR: Tag 'admonition:bad-inline-anchor' is in an admonition, which is non-normative
