@@ -5,9 +5,11 @@
 :data-uri:
 :source-highlighter: rouge
 
+ifdef::backend-html5[]
 ++++
 <style>table.norm-rules > tbody > tr > td:first-child { overflow-wrap: anywhere; }</style>
 ++++
+endif::[]
 
 98 Normative Rules
 

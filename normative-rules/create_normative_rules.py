@@ -135,8 +135,10 @@ def to_adoc(rules: list[Rule]) -> str:
 
     lines = ["= Normative Rules", ":doctype: book", ":toc: left", f":toclevels: {TABLE_LEVEL}", ":data-uri:",
              ":source-highlighter: rouge", ""]
-    # Rule names have no spaces, so let them break anywhere. Otherwise long names make the name column too wide.
-    lines += ["++++", "<style>table.norm-rules > tbody > tr > td:first-child { overflow-wrap: anywhere; }</style>", "++++", ""]
+    # Rule names have no spaces, so let them break anywhere in HTML. Otherwise long names make the name column too wide.
+    lines += ["ifdef::backend-html5[]", "++++",
+              "<style>table.norm-rules > tbody > tr > td:first-child { overflow-wrap: anywhere; }</style>",
+              "++++", "endif::[]", ""]
     lines += [count(len(rules)), ""]
     previous: tuple[Section, ...] = ()
     for path in order:
