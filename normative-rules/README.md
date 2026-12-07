@@ -27,7 +27,29 @@ RISC-V International standards are written in an open-source markup language kno
 Each tag (tag = anchored section of normative text) is one normative rule, and the rule's name is the tag's anchor name without the `norm:` prefix. There is no separate definition of normative rules and no mapping between normative rules and tags, so one normative rule never spans several tags and one tag never holds several normative rules. When a sentence states several behaviors at once, tag it once and name the tag for all of them. For example, one tag named `norm:andi_ori_xori_op` covers:<br>
 `ANDI, ORI, XORI are logical operations that perform bitwise AND, OR, and XOR on register rs1 and the sign-extended 12-bit immediate and place the result in rd.`
 
-This repository contains a Python script (`tools/create_normative_rules.py`) that reads the tags extracted from a standard and creates the canonical list of normative rules for that standard. It writes the rules as JSON for tools and as AsciiDoc that Asciidoctor converts to HTML. The text of each rule is the AsciiDoc source of its tag (see `tools/README.md`).
+## Tools
+
+This directory contains the tools that make the normative rules of a standard:
+
+1. The `tags.rb` Asciidoctor backend writes a tag file (JSON) for a document. The text of each tag is its AsciiDoc source, with these changes so that it can be shown outside the document:
+   - Attribute references, such as `{ge}`, are resolved. The intrinsic attributes of Asciidoctor, such as `{empty}`, are kept.
+   - Anchors are removed, so the text does not define IDs.
+   - A cross reference without text, such as `<<foo>>`, gets the text that the document shows for it, such as "Section 2.3".
+   - Each table gets its cell separator, so that it does not change in an AsciiDoc table cell.
+2. `create_normative_rules.py` reads the tag files and writes the normative rules as JSON (`-j`, the default) or as AsciiDoc (`--adoc`). The JSON output conforms to `norm-rules-schema.json`. The AsciiDoc output follows the section structure of the documents, with one table of rules for each section.
+3. Asciidoctor converts the AsciiDoc output to HTML. Use the `external_xrefs.rb` extension, so that the cross references in the rule text link to the standards document. Also use the extensions of the standards document, such as its inline macros.
+
+Other tools can show the rule text in the same way. For example, they can put the text in an AsciiDoc table cell that sets the `external-xrefs-url` attribute.
+
+Usage, from a standard that has docs-resources as a submodule:
+```bash
+asciidoctor --backend tags -r ./docs-resources/normative-rules/tags.rb -a tags-match-prefix=norm: -a tags-output-suffix=-norm-tags.json -D build spec.adoc
+python3 docs-resources/normative-rules/create_normative_rules.py -t build/spec-norm-tags.json -tag2url build/spec-norm-tags.json spec.html build/norm-rules.json
+python3 docs-resources/normative-rules/create_normative_rules.py --adoc -t build/spec-norm-tags.json -tag2url build/spec-norm-tags.json spec.html build/norm-rules.adoc
+asciidoctor -r ./docs-resources/normative-rules/external_xrefs.rb build/norm-rules.adoc
+```
+
+`make test` tests these tools. `make update-expected` updates the expected outputs in `tests/expected`.
 
 ## AsciiDoc Anchor Background
 
@@ -62,7 +84,7 @@ If you'd like to get more detailed AsciiDoc information on anchors, please read:
 * How to make cross-references: https://docs.asciidoctor.org/asciidoc/latest/macros/xref/
 * How to create anchors: https://docs.asciidoctor.org/asciidoc/latest/attributes/id/
 
-If you'd like to see detailed AsciiDoc examples of tagging cases, see https://github.com/riscv/docs-resources/blob/main/tests/norm-rule/test-ch1.adoc.
+If you'd like to see detailed AsciiDoc examples of tagging cases, see [tests/test-ch1.adoc](tests/test-ch1.adoc).
 
 ## Using AsciiDoc Anchors to Tag Normative Rules
 1. Tagging entire paragraph, entire table, entire unordered/ordered/description list
@@ -80,7 +102,7 @@ If you'd like to see detailed AsciiDoc examples of tagging cases, see https://gi
     >> `* mango`<br>
     >> `* banana`<br>
     >> `* apple`<br>
-    >> Tagged text: `mango, banana, apple`<br>
+    >> Tagged text: Entire list<br>
     >
     > Example:<br>
     >> `[[norm:fruit-colors]]`<br>

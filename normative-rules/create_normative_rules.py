@@ -5,7 +5,7 @@ Every normative tag (an AsciiDoc anchor whose name starts with "norm:") is one n
 The rule's name is the tag's name without the "norm:" prefix. The tags.rb Asciidoctor backend
 writes the tag files. The text of a rule is the AsciiDoc source of its tag.
 
-The JSON output lists the rules (see schemas/norm-rules-schema.json). The AsciiDoc output shows
+The JSON output lists the rules (see norm-rules-schema.json). The AsciiDoc output shows
 them in the section structure of the documents, with one table for each section. Convert it with
 Asciidoctor, the external_xrefs.rb extension, and the extensions of the standards documents, such
 as their inline macros.
