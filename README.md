@@ -11,6 +11,10 @@ Older repos can be updated with 3 basic steps:
 2. Update the main AsciiDoc source file to include new variables needed for build.
 3. Update the `Makefile` to build using the new resources.
 
+## Normative Rules
+
+The `normative-rules/` directory contains the tools that extract the normative rules of a standard. See [normative-rules/README.md](/normative-rules/README.md) for how to tag normative rules and use the tools.
+
 ## Contributing
 
 For guidelines on how to contribute, refer to the [CONTRIBUTING.md](/CONTRIBUTING.md) file.
