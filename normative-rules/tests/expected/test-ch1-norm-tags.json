@@ -45,6 +45,12 @@
     "norm:table:many-rows": "[cols=\"1,1\",separator=|]\n|===\n|Name|Color\n\n|Roses|Red\n|Violets|Blue\n|Name1|Color1\n|Name2|Color2\n|Name3|Color3\n|Name4|Color4\n|Name5|Color5\n|Name6|Color6\n|Name7|Color7\n|Name8|Color8\n|Name9|Color9\n|Name10|Color10\n|Name11|Color11\n|Name12|Color12\n|Name13|Color13\n|Name14|Color14\n|===",
     "norm:table:single-char-cells": "[separator=|]\n|===\n|X1|X2\n\n| A|B\n|C| D\n|===",
     "norm:table:column-first-order": "[options=\"header\",separator=|]\n|===\n|ColA|ColB\n|0 +\n1\n|Off +\nOn\n|===",
+    "norm:row-tags:fields-tbl": "[cols=\"1,3,1,1\",options=\"header\",separator=|]\n|===\n|Field |Description |Access |Reset\n|alpha |If 1, alpha is on. |*WARL* |0\n// A comment between rows\n|beta\na|If 1, beta is on.\n\nBeta has a second paragraph.\n|*R* |1\n\na|gamma |If 1, gamma is on. |*W1* |-\n|===",
+    "norm:row-tags:alpha": "[cols=\"1,3,1,1\",options=\"header\",separator=|]\n|===\n|Field |Description |Access |Reset\n\n|alpha |If 1, alpha is on. |*WARL* |0\n|===",
+    "norm:row-tags:alpha-op": "If 1, alpha is on.",
+    "norm:row-tags:gamma": "[cols=\"1,3,1,1\",options=\"header\",separator=|]\n|===\n|Field |Description |Access |Reset\n\na|gamma |If 1, gamma is on. |*W1* |-\n|===",
+    "norm:row-tags:delta": "[separator=|]\n|===\n|Name |Value\n\n|delta |4\n|===",
+    "norm:row-tags:epsilon": "[separator=|]\n|===\n|epsilon |5\n|===",
     "norm:unordered-list:no-anchors-in-items:entire-list": "* Item A\n* Item B\n* Item C",
     "norm:unordered-list:anchors-in-items:entire-list": "* Item 1\n* Item 2\n* Item 3",
     "norm:unordered-list:anchors-in-items:item1": "Item 1",
@@ -169,6 +175,20 @@
               "norm:table:many-rows",
               "norm:table:single-char-cells",
               "norm:table:column-first-order"
+            ]
+          },
+          {
+            "title": "Chapter 1.4.1 - Row Tagging",
+            "id": "_chapter_1_4_1_row_tagging",
+            "level": 2,
+            "children": [],
+            "tags": [
+              "norm:row-tags:fields-tbl",
+              "norm:row-tags:alpha",
+              "norm:row-tags:alpha-op",
+              "norm:row-tags:gamma",
+              "norm:row-tags:delta",
+              "norm:row-tags:epsilon"
             ]
           },
           {

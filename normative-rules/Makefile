@@ -68,7 +68,7 @@ ASCIIDOCTOR_TAGS := $(ASCIIDOCTOR) -D $(BUILD_DIR) --backend tags --require=./$(
 .PHONY: all test compare update-expected docker-pull-latest clean
 all: test
 
-test: compare $(NORM_RULES_HTML) $(BUILD_DIR)/duplicate.ok $(BUILD_DIR)/admonition.ok
+test: compare $(NORM_RULES_HTML) $(BUILD_DIR)/duplicate.ok $(BUILD_DIR)/admonition.ok $(BUILD_DIR)/row-tags.ok
 
 compare: $(COMPARED)
 	@for f in $(notdir $(COMPARED)); do \
@@ -108,6 +108,13 @@ $(BUILD_DIR)/admonition.ok: $(TESTS_DIR)/admonition.adoc $(TAGS_BACKEND)
 	touch $@
 
 # Update docker image to latest
+$(BUILD_DIR)/row-tags.ok: $(TESTS_DIR)/row-tags.adoc $(TAGS_BACKEND)
+	mkdir -p $(@D)
+	! $(ASCIIDOCTOR_TAGS) -a tags-match-prefix='row:' $< 2> $(BUILD_DIR)/row-tags-errors.txt
+	test "$$(grep -c "^asciidoctor: ERROR: Cannot find the source of tag 'row:bad-" $(BUILD_DIR)/row-tags-errors.txt)" -eq 4
+	! grep -q "row:ok" $(BUILD_DIR)/row-tags-errors.txt
+	touch $@
+
 docker-pull-latest:
 	${DOCKER_BIN} pull ${DOCKER_IMG}
 

@@ -1,0 +1,33 @@
+// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+
+// Used to test that the tags backend reports an error for a row tag whose row it cannot find.
+// Each "row:bad-" tag below must be reported.
+
+// A row that a row span covers is not complete.
+|===
+|A |B
+.2+|span |one
+|[[row:bad-covered]]two
+|===
+
+// A row with a row span continues in the next row.
+|===
+.2+|[[row:bad-span]]span |one
+|two
+|===
+
+// Rows that share a line.
+[cols="1,1"]
+|===
+|[[row:bad-line]]a |b |c |d
+|===
+
+// A row tag that is not in the first cell.
+|===
+|a |[[row:bad-cell]]b
+|===
+
+[cols="1,1"]
+|===
+|[[row:ok]]a |b
+|===

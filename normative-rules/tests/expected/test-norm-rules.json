@@ -316,6 +316,48 @@
       "stds_doc_url": "test-ch1.html"
     },
     {
+      "name": "row-tags:fields-tbl",
+      "chapter_name": "Chapter 1",
+      "text": "[cols=\"1,3,1,1\",options=\"header\",separator=|]\n|===\n|Field |Description |Access |Reset\n|alpha |If 1, alpha is on. |*WARL* |0\n// A comment between rows\n|beta\na|If 1, beta is on.\n\nBeta has a second paragraph.\n|*R* |1\n\na|gamma |If 1, gamma is on. |*W1* |-\n|===",
+      "tag_filename": "build/test-ch1-norm-tags.json",
+      "stds_doc_url": "test-ch1.html"
+    },
+    {
+      "name": "row-tags:alpha",
+      "chapter_name": "Chapter 1",
+      "text": "[cols=\"1,3,1,1\",options=\"header\",separator=|]\n|===\n|Field |Description |Access |Reset\n\n|alpha |If 1, alpha is on. |*WARL* |0\n|===",
+      "tag_filename": "build/test-ch1-norm-tags.json",
+      "stds_doc_url": "test-ch1.html"
+    },
+    {
+      "name": "row-tags:alpha-op",
+      "chapter_name": "Chapter 1",
+      "text": "If 1, alpha is on.",
+      "tag_filename": "build/test-ch1-norm-tags.json",
+      "stds_doc_url": "test-ch1.html"
+    },
+    {
+      "name": "row-tags:gamma",
+      "chapter_name": "Chapter 1",
+      "text": "[cols=\"1,3,1,1\",options=\"header\",separator=|]\n|===\n|Field |Description |Access |Reset\n\na|gamma |If 1, gamma is on. |*W1* |-\n|===",
+      "tag_filename": "build/test-ch1-norm-tags.json",
+      "stds_doc_url": "test-ch1.html"
+    },
+    {
+      "name": "row-tags:delta",
+      "chapter_name": "Chapter 1",
+      "text": "[separator=|]\n|===\n|Name |Value\n\n|delta |4\n|===",
+      "tag_filename": "build/test-ch1-norm-tags.json",
+      "stds_doc_url": "test-ch1.html"
+    },
+    {
+      "name": "row-tags:epsilon",
+      "chapter_name": "Chapter 1",
+      "text": "[separator=|]\n|===\n|epsilon |5\n|===",
+      "tag_filename": "build/test-ch1-norm-tags.json",
+      "stds_doc_url": "test-ch1.html"
+    },
+    {
       "name": "unordered-list:no-anchors-in-items:entire-list",
       "chapter_name": "Chapter 1",
       "text": "* Item A\n* Item B\n* Item C",
