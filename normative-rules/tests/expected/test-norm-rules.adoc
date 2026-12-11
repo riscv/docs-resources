@@ -11,11 +11,11 @@ ifdef::backend-html5[]
 ++++
 endif::[]
 
-98 Normative Rules
+104 Normative Rules
 
 == Chapter 1
 
-66 Normative Rules
+72 Normative Rules
 
 === Chapter 1.1 - Inline Tagging
 
@@ -325,6 +325,76 @@ a¦:external-xrefs-url: test-ch1.html
 1
 |Off +
 On
+|===
+
+|====
+
+=== Chapter 1.4.1 - Row Tagging
+
+6 Normative Rules
+
+[.norm-rules,cols="1,4",options="header",separator=¦]
+|====
+¦Name ¦Text
+
+¦[[row-tags:fields-tbl]]link:test-ch1.html#norm:row-tags:fields-tbl[row-tags:fields-tbl]
+a¦:external-xrefs-url: test-ch1.html
+
+[cols="1,3,1,1",options="header",separator=|]
+|===
+|Field |Description |Access |Reset
+|alpha |If 1, alpha is on. |*WARL* |0
+// A comment between rows
+|beta
+a|If 1, beta is on.
+
+Beta has a second paragraph.
+|*R* |1
+
+a|gamma |If 1, gamma is on. |*W1* |-
+|===
+
+¦[[row-tags:alpha]]link:test-ch1.html#norm:row-tags:alpha[row-tags:alpha]
+a¦:external-xrefs-url: test-ch1.html
+
+[cols="1,3,1,1",options="header",separator=|]
+|===
+|Field |Description |Access |Reset
+
+|alpha |If 1, alpha is on. |*WARL* |0
+|===
+
+¦[[row-tags:alpha-op]]link:test-ch1.html#norm:row-tags:alpha-op[row-tags:alpha-op]
+a¦:external-xrefs-url: test-ch1.html
+
+If 1, alpha is on.
+
+¦[[row-tags:gamma]]link:test-ch1.html#norm:row-tags:gamma[row-tags:gamma]
+a¦:external-xrefs-url: test-ch1.html
+
+[cols="1,3,1,1",options="header",separator=|]
+|===
+|Field |Description |Access |Reset
+
+a|gamma |If 1, gamma is on. |*W1* |-
+|===
+
+¦[[row-tags:delta]]link:test-ch1.html#norm:row-tags:delta[row-tags:delta]
+a¦:external-xrefs-url: test-ch1.html
+
+[separator=|]
+|===
+|Name |Value
+
+|delta |4
+|===
+
+¦[[row-tags:epsilon]]link:test-ch1.html#norm:row-tags:epsilon[row-tags:epsilon]
+a¦:external-xrefs-url: test-ch1.html
+
+[separator=|]
+|===
+|epsilon |5
 |===
 
 |====

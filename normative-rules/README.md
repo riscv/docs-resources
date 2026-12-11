@@ -36,6 +36,8 @@ This directory contains the tools that make the normative rules of a standard:
    - Anchors are removed, so the text does not define IDs.
    - A cross reference without text, such as `<<foo>>`, gets the text that the document shows for it, such as "Section 2.3".
    - Each table gets its cell separator, so that it does not change in an AsciiDoc table cell.
+
+   The text of a row tag is a table with the attribute lines and header row of its table, and its row (see [Tagging table rows](#tagging-table-rows)).
 2. `create_normative_rules.py` reads the tag files and writes the normative rules as JSON (`-j`, the default) or as AsciiDoc (`--adoc`). The JSON output conforms to `norm-rules-schema.json`. The AsciiDoc output follows the section structure of the documents, with one table of rules for each section.
 3. Asciidoctor converts the AsciiDoc output to HTML. Use the `external_xrefs.rb` extension, so that the cross references in the rule text link to the standards document. Also use the extensions of the standards document, such as its inline macros.
 
@@ -72,6 +74,7 @@ AsciiDoc supports several styles of anchors:
     > `This is an alternative paragraph anchor syntax equivalent to [[]]`
 
 * You must use the _inline anchor_ for table cells, unordered/ordered list items, description list items.
+* An anchor such as `[[foo]]` in the first cell of a table row tags the whole row.
 
 Naming restrictions:
 * Start anchor names with a letter and use `:` to separate fields in the anchor name. No spaces allowed in name.
@@ -147,7 +150,7 @@ If you'd like to see detailed AsciiDoc examples of tagging cases, see [tests/tes
         This also includes text followed by a list (ordered, unordered, description) since there has to be
         a blank line between the text the list.
     > * Must have text next to the 2nd hash symbol (i.e., can't have newline after `[#<anchor-name]#`).
-    > * Can't put inside admonitions such as [NOTE] (see #4 below).
+    > * Can't put inside admonitions such as [NOTE] (see #5 below).
     > * Can't have `.` in anchor-name (replace with hyphen)
 
 3. Tagging description lists
@@ -168,6 +171,26 @@ If you'd like to see detailed AsciiDoc examples of tagging cases, see [tests/tes
     > `Bananas::`<br>
     > `Generally yellow in color`
 
-4. Admonitions (e.g. `[NOTE]`, `NOTE:`, `[WARNING]`) are non-normative, so they can't contain normative rules:
+4. <a id="tagging-table-rows"></a>Tagging table rows
+
+    > Syntax:      `[[<anchor-name>]]` in the first cell of the row<br>
+    >
+    > Example:<br>
+    >> `[cols="1,3,1,1",options="header"]`<br>
+    >> `|===`<br>
+    >> `|Field |Description |Access |Reset`<br>
+    >> `|[[norm:mycsr_en_acc_rst]]en |If 1, the feature is enabled. |WARL |0`<br>
+    >> `|===`<br>
+    >> Tagged text: a table with the header row and the `en` row<br>
+    >
+    > Use a row tag when the cells of a row are fragments that only have a meaning together, such as the access type and reset value of a register field.
+    > Tags in the other cells of the row, such as on sentences in the description, are separate rules.
+    >
+    > Limitations:
+    > * The anchor must be in the first cell of the row.
+    > * Each row of the table must start on a new line.
+    > * The row can't have a row span, and a row span from an earlier row can't cover it.
+
+5. Admonitions (e.g. `[NOTE]`, `NOTE:`, `[WARNING]`) are non-normative, so they can't contain normative rules:
 * The tags backend reports an error for a tag inside an admonition, or on the line just above one (which tags the admonition itself).
 * If the admonition is the only place a requirement is stated, move that text out of the admonition and tag it there. Otherwise, remove the tag.

@@ -213,6 +213,37 @@ a| Cell is adoc
 On
 |===
 
+=== Chapter 1.4.1 - Row Tagging
+
+// An inline anchor in the first cell of a row tags the row. The tag text has the header row and the row.
+[[norm:row-tags:fields-tbl]]
+[cols="1,3,1,1",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[norm:row-tags:alpha]]alpha |[#norm:row-tags:alpha-op]#If 1, alpha is on.# |*WARL* |0
+// A comment between rows
+|beta
+a|If 1, beta is on.
+
+Beta has a second paragraph.
+|*R* |1
+
+a|[[norm:row-tags:gamma]]gamma |If 1, gamma is on. |*W1* |-
+|===
+
+// The blank line after the first row makes it the header row.
+|===
+|Name |Value
+
+|[[norm:row-tags:delta]]delta |4
+|===
+
+// A table without a header row.
+|===
+|[[norm:row-tags:epsilon]]epsilon |5
+|zeta |6
+|===
+
 === Chapter 1.5 - Tagging Unordered Lists
 
 // PASSES - Tag includes all list items
