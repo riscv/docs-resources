@@ -29,8 +29,12 @@ DOCS_NORM_TAGS := $(DOCS:%=$(BUILD_DIR)/%-norm-tags.json)
 NORM_RULES_JSON := $(BUILD_DIR)/test-norm-rules.json
 NORM_RULES_ADOC := $(BUILD_DIR)/test-norm-rules.adoc
 NORM_RULES_HTML := $(BUILD_DIR)/test-norm-rules.html
+# Test of --pdf, which splits the tall tables of the rules.
+TALL_NORM_TAGS := $(BUILD_DIR)/tall-table-norm-tags.json
+TALL_NORM_RULES_PDF_ADOC := $(BUILD_DIR)/tall-table-norm-rules-pdf.adoc
+TALL_NORM_RULES_PDF := $(BUILD_DIR)/tall-table-norm-rules-pdf.pdf
 # Outputs that must match the expected outputs.
-COMPARED := $(DOCS_NORM_TAGS) $(NORM_RULES_JSON) $(NORM_RULES_ADOC)
+COMPARED := $(DOCS_NORM_TAGS) $(NORM_RULES_JSON) $(NORM_RULES_ADOC) $(TALL_NORM_TAGS) $(TALL_NORM_RULES_PDF_ADOC)
 
 NORM_RULE_ARGS := $(foreach doc,$(DOCS),-t $(BUILD_DIR)/$(doc)-norm-tags.json -tag2url $(BUILD_DIR)/$(doc)-norm-tags.json $(doc).html)
 
@@ -68,7 +72,7 @@ ASCIIDOCTOR_TAGS := $(ASCIIDOCTOR) -D $(BUILD_DIR) --backend tags --require=./$(
 .PHONY: all test compare update-expected docker-pull-latest clean
 all: test
 
-test: compare $(NORM_RULES_HTML) $(BUILD_DIR)/duplicate.ok $(BUILD_DIR)/admonition.ok $(BUILD_DIR)/row-tags.ok
+test: compare $(NORM_RULES_HTML) $(TALL_NORM_RULES_PDF) $(BUILD_DIR)/duplicate.ok $(BUILD_DIR)/admonition.ok $(BUILD_DIR)/row-tags.ok
 
 compare: $(COMPARED)
 	@for f in $(notdir $(COMPARED)); do \
@@ -87,6 +91,13 @@ $(NORM_RULES_JSON): $(DOCS_NORM_TAGS) $(CREATE_NORM_RULE_TOOL)
 
 $(NORM_RULES_ADOC): $(DOCS_NORM_TAGS) $(CREATE_NORM_RULE_TOOL)
 	$(RUN) python3 $(CREATE_NORM_RULE_TOOL) --adoc $(NORM_RULE_ARGS) $@
+
+$(TALL_NORM_RULES_PDF_ADOC): $(TALL_NORM_TAGS) $(CREATE_NORM_RULE_TOOL)
+	$(RUN) python3 $(CREATE_NORM_RULE_TOOL) --pdf -t $(TALL_NORM_TAGS) -tag2url $(TALL_NORM_TAGS) tall-table.html $@
+
+# The split tables must convert to PDF without warnings (a table cell taller than a page is truncated with an error).
+$(TALL_NORM_RULES_PDF): $(TALL_NORM_RULES_PDF_ADOC) $(EXTERNAL_XREFS)
+	$(RUN) env LANG=C.utf8 asciidoctor-pdf --trace --failure-level=WARN -r ./$(EXTERNAL_XREFS) $<
 
 # The normative rules must convert to HTML without warnings.
 $(NORM_RULES_HTML): $(NORM_RULES_ADOC) $(EXTERNAL_XREFS)

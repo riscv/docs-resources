@@ -1,0 +1,87 @@
+= Tall Table Test
+:doctype: book
+
+== Chapter
+
+=== Section
+
+// A table taller than MAX_CELL_LINES: --pdf splits it into several rows, each part with the header.
+[[norm:tall:many-rows]]
+[cols="1,1",options="header"]
+|===
+|Name|Color
+
+|Name1|Color1
+|Name2|Color2
+|Name3|Color3
+|Name4|Color4
+|Name5|Color5
+|Name6|Color6
+|Name7|Color7
+|Name8|Color8
+|Name9|Color9
+|Name10|Color10
+|Name11|Color11
+|Name12|Color12
+|Name13|Color13
+|Name14|Color14
+|Name15|Color15
+|Name16|Color16
+|Name17|Color17
+|Name18|Color18
+|Name19|Color19
+|Name20|Color20
+|Name21|Color21
+|Name22|Color22
+|Name23|Color23
+|Name24|Color24
+|Name25|Color25
+|Name26|Color26
+|Name27|Color27
+|Name28|Color28
+|Name29|Color29
+|Name30|Color30
+|===
+
+// A table with a cell that spans rows: --pdf must not split the rows that the cell ties together.
+[[norm:tall:row-span]]
+[cols="1,1,1",options="header"]
+|===
+|Group|Name|Color
+
+.12+|Alpha|A1|X1
+|A2|X2
+|A3|X3
+|A4|X4
+|A5|X5
+|A6|X6
+|A7|X7
+|A8|X8
+|A9|X9
+|A10|X10
+|A11|X11
+|A12|X12
+
+.12+|Beta|B1|X1
+|B2|X2
+|B3|X3
+|B4|X4
+|B5|X5
+|B6|X6
+|B7|X7
+|B8|X8
+|B9|X9
+|B10|X10
+|B11|X11
+|B12|X12
+
+|Single|C1|D1
+|Other|C2|D2
+|===
+
+// A short table is not split.
+[[norm:tall:short]]
+[cols="1,1"]
+|===
+|X|Y
+|===

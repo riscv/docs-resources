@@ -38,7 +38,7 @@ This directory contains the tools that make the normative rules of a standard:
    - Each table gets its cell separator, so that it does not change in an AsciiDoc table cell.
 
    The text of a row tag is a table with the attribute lines and header row of its table, and its row (see [Tagging table rows](#tagging-table-rows)).
-2. `create_normative_rules.py` reads the tag files and writes the normative rules as JSON (`-j`, the default) or as AsciiDoc (`--adoc`). The JSON output conforms to `norm-rules-schema.json`. The AsciiDoc output follows the section structure of the documents, with one table of rules for each section.
+2. `create_normative_rules.py` reads the tag files and writes the normative rules as JSON (`-j`, the default) or as AsciiDoc (`--adoc`). The JSON output conforms to `norm-rules-schema.json`. The AsciiDoc output follows the section structure of the documents, with one table of rules for each section. With `--pdf`, the AsciiDoc output is for Asciidoctor PDF, which cannot break a table cell across pages: a rule with a table taller than a page is shown in several rows of the rule table (the later rows are named "<rule> (continued)"), and each part of a split table keeps the header row of the table. `--adoc` and `-j` are not affected.
 3. Asciidoctor converts the AsciiDoc output to HTML. Use the `external_xrefs.rb` extension, so that the cross references in the rule text link to the standards document. Also use the extensions of the standards document, such as its inline macros.
 
 Other tools can show the rule text in the same way. For example, they can put the text in an AsciiDoc table cell that sets the `external-xrefs-url` attribute.
