@@ -57,18 +57,40 @@ def fail(msg: str):
 # Asciidoctor PDF cannot break the content of a table cell across pages. A rule that has a table taller than a page would be
 # cut off in the PDF. With --pdf, the text of such a rule is split into parts, each in a row of the rule table. The
 # tables inside the text are split by rows, and each part keeps the header row of its table.
-# MAX_CELL_LINES is the largest number of non-blank AsciiDoc lines in a part. It is small enough that a part always
-# fits on a page.
-MAX_CELL_LINES = 20
+#
+# The tool does not render the text, so it estimates the height of a part in lines of text: the lines of a cell are the
+# lines of its source and the lines that its long text wraps to, and a row is as tall as its tallest cell.
+# MAX_CELL_HEIGHT is the largest height of a part. It leaves a margin below the height of a page.
+MAX_CELL_HEIGHT = 55.0
+# Estimated characters in a line of a table that has the width of the text column of the rule table, and of a paragraph.
+TABLE_LINE_CHARS = 70
+TEXT_LINE_CHARS = 100
+# Height of the padding and border of a table row, in lines of text.
+ROW_PADDING = 0.6
+# A table with this number of lines or fewer is kept in whole when the tool cannot analyze it.
+UNPARSED_TABLE_LINES = 20
 
 _SPAN = re.compile(r"(?:(?P<col>\d+)?(?:\.(?P<row>\d+))?\+|(?P<dup>\d+)\*)?[<^>]?(?:\.[<^>])?[a-z]?$")
 _COLS_ATTR = re.compile(r'\bcols=(?:"([^"]*)"|([^,\]]*))')
 _SEP_ATTR = re.compile(r'\bseparator=(?:"([^"]*)"|([^,\]]*))')
+_HEADER_ATTR = re.compile(r'options="?[^"\]]*header|%header')
 
 
-def _cells(line: str, sep: str) -> list[tuple[int, int]]:
-    """Return the column span and row span of each cell that starts in an AsciiDoc table line."""
-    spans = []
+class _TableError(Exception):
+    """A table that the tool cannot analyze to split it."""
+
+
+@dataclass
+class _Cell:
+    cols: int
+    rows: int
+    column: int  # Estimated first column.
+    text: list[str]
+
+
+def _separators(line: str, sep: str) -> list[tuple[int, int, int, int]]:
+    """Return (specifier start, separator start, column span, row span) of each cell separator in a table line."""
+    found = []
     start = 0
     while (i := line.find(sep, start)) != -1:
         start = i + len(sep)
@@ -80,23 +102,92 @@ def _cells(line: str, sep: str) -> list[tuple[int, int]]:
         spec = "" if not before or before[-1].isspace() else before.rsplit(None, 1)[-1]
         m = _SPAN.match(spec)
         if m is None:
-            spans.append((1, 1))
+            found.append((i, i, 1, 1))
             continue
         if m["dup"]:
-            fail(f"unsupported cell duplication in table line {line!r}")
-        spans.append((int(m["col"] or 1), int(m["row"] or 1)))
-    return spans
+            raise _TableError(f"unsupported cell duplication in table line {line!r}")
+        found.append((i - len(spec), i, int(m["col"] or 1), int(m["row"] or 1)))
+    return found
+
+
+def _cells(line: str, sep: str) -> list[tuple[int, int]]:
+    """Return the column span and row span of each cell that starts in an AsciiDoc table line."""
+    return [(c, r) for _, _, c, r in _separators(line, sep)]
+
+
+def _wrapped(text: list[str], chars: float) -> float:
+    """Return the estimated number of lines of the text of a cell, with each line wrapped to chars characters."""
+    lines = 0.0
+    blank = False
+    for ln in text:
+        if not ln.strip():
+            blank = True
+            continue
+        lines += (0.5 if blank and lines else 0) + max(1, -(-len(ln.strip()) // max(1, int(chars))))
+        blank = False
+    return lines
+
+
+def _row_cells(row: list[str], sep: str, filled: int) -> list[_Cell]:
+    """Return the cells that start in the lines of a table row (filled is the number of columns that earlier rows fill)."""
+    cells: list[_Cell] = []
+    for ln in row:
+        seps = _separators(ln, sep)
+        # Text before the first separator of a line continues the cell of the previous line.
+        head = ln[:seps[0][0]] if seps else ln
+        if cells:
+            cells[-1].text.append(head)
+        for k, (spec_start, sep_start, cs, rs) in enumerate(seps):
+            end = seps[k + 1][0] if k + 1 < len(seps) else len(ln)
+            cells.append(_Cell(cs, rs, filled, [ln[sep_start + len(sep):end]]))
+            filled += cs
+    return cells
+
+
+def _column_weights(attr: str, ncols: int) -> list[float]:
+    """Return the relative width of each column of a table, from its cols attribute (equal widths if not numbers)."""
+    m = _COLS_ATTR.search(attr)
+    weights: list[float] = []
+    if m:
+        for col in (m[1] or m[2]).split(","):
+            col = col.strip()
+            mult = re.match(r"(\d+)\*(.*)$", col)
+            count, col = (int(mult[1]), mult[2]) if mult else (1, col)
+            num = re.search(r"\d+", col)
+            weights += [float(num[0]) if num else 1.0] * count
+    if len(weights) != ncols or not all(w > 0 for w in weights):
+        weights = [1.0] * ncols
+    return weights
+
+
+def _group_height(rows: list[list[str]], sep: str, weights: list[float]) -> float:
+    """Return the estimated height of rows that a table cannot break apart."""
+    total = sum(weights)
+    height = 0.0
+    span_height = 0.0
+    filled = 0
+    for row in rows:
+        cells = _row_cells(row, sep, 0)
+        row_height = 1.0
+        for cell in cells:
+            width = sum(weights[cell.column:cell.column + cell.cols]) or weights[-1]
+            cell_height = _wrapped(cell.text, TABLE_LINE_CHARS * width / total)
+            if cell.rows > 1:
+                span_height = max(span_height, cell_height + ROW_PADDING * cell.rows)
+            else:
+                row_height = max(row_height, cell_height)
+        height += row_height + ROW_PADDING
+    return max(height, span_height)
 
 
 def split_tall_tables(name: str, text: str) -> list[str]:
     """Split the text of a rule into parts to put in separate cells.
 
-    Only a table that has more than MAX_CELL_LINES lines is split (by rows). The rest of the text stays in whole.
+    A table is split (by rows) only if the estimated height of the text is more than MAX_CELL_HEIGHT.
+    The rest of the text stays in whole.
     """
     lines = text.splitlines()
-    if sum(1 for ln in lines if ln.strip()) <= MAX_CELL_LINES:
-        return [text]
-    parts: list[str] = []
+    segments: list[tuple[list[str], str, list[str]]] = []  # (text lines, table attributes, table body)
     rest: list[str] = []
     i = 0
     while i < len(lines):
@@ -111,26 +202,33 @@ def split_tall_tables(name: str, text: str) -> list[str]:
         attrs: list[str] = []
         while rest and rest[-1].startswith("[") and rest[-1].endswith("]"):
             attrs.insert(0, rest.pop())
-        attr = "\n".join(attrs)
-        body = lines[i + 1:end]
-        chunks = split_table(name, attr, body)
-        if rest:
-            parts.append("\n".join(rest))
-        parts += chunks
+        segments.append((rest, "\n".join(attrs), lines[i + 1:end]))
         rest = []
         i = end + 1
-    if "".join(rest).strip():
-        parts.append("\n".join(rest))
+    if not segments:
+        return [text]
+    segments.append((rest, "", []))
+    # Keep the text in whole if it is short enough.
+    try:
+        height = sum(_wrapped(r, TEXT_LINE_CHARS) + (_table_height(a, b) if b else 0) for r, a, b in segments)
+    except _TableError:
+        height = MAX_CELL_HEIGHT + 1
+    if height <= MAX_CELL_HEIGHT:
+        return [text]
+    parts: list[str] = []
+    for before, attr, body in segments:
+        if "".join(before).strip():
+            parts.append("\n".join(before))
+        if body:
+            parts += split_table(name, attr, body)
     return parts
 
 
-def split_table(name: str, attr: str, body: list[str]) -> list[str]:
-    def table(rows: list[list[str]]) -> str:
-        return "\n".join([attr, "|==="] + [ln for r in rows for ln in r] + ["|==="]).lstrip("\n")
+def _table_shape(attr: str, body: list[str]) -> tuple[str, int, list[list[str]], list[bool]]:
+    """Return the separator, the number of columns, the rows, and whether a table can end after each row.
 
-    non_blank = sum(1 for ln in body if ln.strip())
-    if non_blank <= MAX_CELL_LINES:
-        return [table([body])]
+    A row is the lines of the body from a line that starts a cell, up to the line that completes the columns.
+    """
     m = _SEP_ATTR.search(attr)
     sep = (m and (m[1] or m[2])) or "|"
     m = _COLS_ATTR.search(attr)
@@ -141,11 +239,9 @@ def split_table(name: str, attr: str, body: list[str]) -> list[str]:
             ncols += int(mult[1]) if mult else 1
     else:
         ncols = sum(c for c, _ in _cells(next(ln for ln in body if ln.strip()), sep))
-    # Group the lines of the body into rows, each starting at a line that starts a cell.
     # A cell with a row span occupies columns of the following rows (pending[k] is the number of
     # columns that the cells of earlier rows occupy k rows ahead).
     rows: list[list[str]] = []
-    # Whether a table can end after each row, i.e., no cell of the row spans into the next rows.
     can_end: list[bool] = []
     pending = [0] * 64
     filled = 0
@@ -154,7 +250,7 @@ def split_table(name: str, attr: str, body: list[str]) -> list[str]:
         if spans and filled == 0:
             # A row has to start at the beginning of a line, so that its lines can move to another table.
             if not _SPAN.match(ln.split(sep, 1)[0].strip()):
-                fail(f"rule {name}: a table row does not start at the beginning of a line: {ln!r}")
+                raise _TableError(f"a table row does not start at the beginning of a line: {ln!r}")
             rows.append([])
             can_end.append(False)
             filled = pending[0]
@@ -164,28 +260,51 @@ def split_table(name: str, attr: str, body: list[str]) -> list[str]:
                 for k in range(1, rs):
                     pending[k] += cs
             if filled > ncols:
-                fail(f"rule {name}: cells of a row exceed the {ncols} columns in {ln!r}")
+                raise _TableError(f"cells of a row exceed the {ncols} columns in {ln!r}")
         if not rows and not ln.strip():
             continue
         if not rows:
-            fail(f"rule {name}: text before the first cell of a table: {ln!r}")
+            raise _TableError(f"text before the first cell of a table: {ln!r}")
         rows[-1].append(ln)
         if filled == ncols:
             filled = 0
             pending = pending[1:] + [0]
             can_end[-1] = not any(pending)
     if filled:
-        fail(f"rule {name}: the last table row is incomplete")
-    has_header = bool(re.search(r'options="?[^"\]]*header|%header', attr)) or (
+        raise _TableError("the last table row is incomplete")
+    return sep, ncols, rows, can_end
+
+
+def _table_height(attr: str, body: list[str]) -> float:
+    sep, ncols, rows, _ = _table_shape(attr, body)
+    return _group_height(rows, sep, _column_weights(attr, ncols))
+
+
+def split_table(name: str, attr: str, body: list[str]) -> list[str]:
+    def table(rows: list[list[str]]) -> str:
+        return "\n".join([attr, "|==="] + [ln for r in rows for ln in r] + ["|==="]).lstrip("\n")
+
+    try:
+        sep, ncols, rows, can_end = _table_shape(attr, body)
+    except _TableError as e:
+        # A table that is not analyzed is kept in whole if it is short.
+        if sum(1 for ln in body if ln.strip()) <= UNPARSED_TABLE_LINES:
+            return [table([body])]
+        fail(f"rule {name}: {e}")
+    weights = _column_weights(attr, ncols)
+    if _group_height(rows, sep, weights) <= MAX_CELL_HEIGHT:
+        return [table([body])]
+    has_header = bool(_HEADER_ATTR.search(attr)) or (
         len(rows[0]) > 0 and len(body) > len(rows[0]) and not body[len(rows[0])].strip())
     header = rows[0] if has_header else []
     if has_header:
         rows = rows[1:]
         can_end = can_end[1:]
-        if not re.search(r'options="?[^"\]]*header|%header', attr):
+        if not _HEADER_ATTR.search(attr):
             attr = (attr[:-1] + ',options="header"]') if attr else '[options="header"]'
-    # Pack groups of rows (rows that a row span ties together) into parts of at most MAX_CELL_LINES lines.
-    # A group that is longer than that is a part of its own.
+    header_height = _group_height([header], sep, weights) if header else 0.0
+    # Pack groups of rows (rows that a row span ties together) into parts of at most MAX_CELL_HEIGHT.
+    # A group that is taller than that is a part of its own.
     groups: list[list[list[str]]] = [[]]
     for row, end_ok in zip(rows, can_end):
         groups[-1].append(row)
@@ -193,17 +312,18 @@ def split_table(name: str, attr: str, body: list[str]) -> list[str]:
             groups.append([])
     chunks: list[str] = []
     current: list[list[str]] = []
-    size = 0
+    size = header_height
     for group in filter(None, groups):
-        group_size = sum(1 for row in group for ln in row if ln.strip())
-        if current and size + group_size > MAX_CELL_LINES:
+        group_height = _group_height(group, sep, weights)
+        if current and size + group_height > MAX_CELL_HEIGHT:
             chunks.append(table([header + [""]] + current if header else current))
-            current, size = [], 0
+            current, size = [], header_height
         current += group
-        size += group_size
+        size += group_height
     if current:
         chunks.append(table([header + [""]] + current if header else current))
     return chunks
+
 
 def tag_sections(tag_fname: str, root: dict) -> dict[str, tuple[str, tuple[Section, ...]]]:
     """Map each tag to its chapter title and its sections down to TABLE_LEVEL.

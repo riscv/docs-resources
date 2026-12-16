@@ -11,15 +11,15 @@ ifdef::backend-html5[]
 ++++
 endif::[]
 
-3 Normative Rules
+5 Normative Rules
 
 == Chapter
 
-3 Normative Rules
+5 Normative Rules
 
 === Section
 
-3 Normative Rules
+5 Normative Rules
 
 [.norm-rules,cols="1,4",options="header",separator=¦]
 |====
@@ -53,6 +53,19 @@ a¦:external-xrefs-url: tall-table.html
 |Name18|Color18
 |Name19|Color19
 |Name20|Color20
+|Name21|Color21
+|Name22|Color22
+|Name23|Color23
+|Name24|Color24
+|Name25|Color25
+|Name26|Color26
+|Name27|Color27
+|Name28|Color28
+|Name29|Color29
+|Name30|Color30
+|Name31|Color31
+|Name32|Color32
+|Name33|Color33
 |===
 
 ¦tall:many-rows (continued)
@@ -63,6 +76,102 @@ a¦:external-xrefs-url: tall-table.html
 |Name|Color
 
 
+|Name34|Color34
+|Name35|Color35
+|Name36|Color36
+|Name37|Color37
+|Name38|Color38
+|Name39|Color39
+|Name40|Color40
+|Name41|Color41
+|Name42|Color42
+|Name43|Color43
+|Name44|Color44
+|Name45|Color45
+|Name46|Color46
+|Name47|Color47
+|Name48|Color48
+|Name49|Color49
+|Name50|Color50
+|Name51|Color51
+|Name52|Color52
+|Name53|Color53
+|Name54|Color54
+|Name55|Color55
+|Name56|Color56
+|Name57|Color57
+|Name58|Color58
+|Name59|Color59
+|Name60|Color60
+|Name61|Color61
+|Name62|Color62
+|Name63|Color63
+|Name64|Color64
+|Name65|Color65
+|Name66|Color66
+|===
+
+¦tall:many-rows (continued)
+a¦:external-xrefs-url: tall-table.html
+
+[cols="1,1",options="header",separator=|]
+|===
+|Name|Color
+
+
+|Name67|Color67
+|Name68|Color68
+|Name69|Color69
+|Name70|Color70
+|Name71|Color71
+|Name72|Color72
+|Name73|Color73
+|Name74|Color74
+|Name75|Color75
+|Name76|Color76
+|Name77|Color77
+|Name78|Color78
+|Name79|Color79
+|Name80|Color80
+|Name81|Color81
+|Name82|Color82
+|Name83|Color83
+|Name84|Color84
+|Name85|Color85
+|Name86|Color86
+|Name87|Color87
+|Name88|Color88
+|Name89|Color89
+|Name90|Color90
+|===
+
+¦[[tall:fits]]link:tall-table.html#norm:tall:fits[tall:fits]
+a¦:external-xrefs-url: tall-table.html
+
+[cols="1,1",options="header",separator=|]
+|===
+|Name|Color
+
+|Name1|Color1
+|Name2|Color2
+|Name3|Color3
+|Name4|Color4
+|Name5|Color5
+|Name6|Color6
+|Name7|Color7
+|Name8|Color8
+|Name9|Color9
+|Name10|Color10
+|Name11|Color11
+|Name12|Color12
+|Name13|Color13
+|Name14|Color14
+|Name15|Color15
+|Name16|Color16
+|Name17|Color17
+|Name18|Color18
+|Name19|Color19
+|Name20|Color20
 |Name21|Color21
 |Name22|Color22
 |Name23|Color23
@@ -83,7 +192,7 @@ a¦:external-xrefs-url: tall-table.html
 |Group|Name|Color
 
 
-.12+|Alpha|A1|X1
+.30+|Alpha|A1|X1
 |A2|X2
 |A3|X3
 |A4|X4
@@ -95,6 +204,24 @@ a¦:external-xrefs-url: tall-table.html
 |A10|X10
 |A11|X11
 |A12|X12
+|A13|X13
+|A14|X14
+|A15|X15
+|A16|X16
+|A17|X17
+|A18|X18
+|A19|X19
+|A20|X20
+|A21|X21
+|A22|X22
+|A23|X23
+|A24|X24
+|A25|X25
+|A26|X26
+|A27|X27
+|A28|X28
+|A29|X29
+|A30|X30
 
 |===
 
@@ -106,7 +233,7 @@ a¦:external-xrefs-url: tall-table.html
 |Group|Name|Color
 
 
-.12+|Beta|B1|X1
+.30+|Beta|B1|X1
 |B2|X2
 |B3|X3
 |B4|X4
@@ -118,9 +245,69 @@ a¦:external-xrefs-url: tall-table.html
 |B10|X10
 |B11|X11
 |B12|X12
+|B13|X13
+|B14|X14
+|B15|X15
+|B16|X16
+|B17|X17
+|B18|X18
+|B19|X19
+|B20|X20
+|B21|X21
+|B22|X22
+|B23|X23
+|B24|X24
+|B25|X25
+|B26|X26
+|B27|X27
+|B28|X28
+|B29|X29
+|B30|X30
 
 |Single|C1|D1
 |Other|C2|D2
+|===
+
+¦[[tall:wrapped]]link:tall-table.html#norm:tall:wrapped[tall:wrapped]
+a¦:external-xrefs-url: tall-table.html
+
+[cols="1,3",options="header",separator=|]
+|===
+|Name|Description
+
+
+|Row1|This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. 
+|Row2|This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. 
+|Row3|This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. 
+|Row4|This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. 
+|===
+
+¦tall:wrapped (continued)
+a¦:external-xrefs-url: tall-table.html
+
+[cols="1,3",options="header",separator=|]
+|===
+|Name|Description
+
+
+|Row5|This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. 
+|Row6|This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. 
+|Row7|This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. 
+|Row8|This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. 
+|===
+
+¦tall:wrapped (continued)
+a¦:external-xrefs-url: tall-table.html
+
+[cols="1,3",options="header",separator=|]
+|===
+|Name|Description
+
+
+|Row9|This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. 
+|Row10|This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. 
+|Row11|This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. 
+|Row12|This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. This is a long description that wraps over several lines in the cell of the table, because it is much longer than a line. 
 |===
 
 ¦[[tall:short]]link:tall-table.html#norm:tall:short[tall:short]
