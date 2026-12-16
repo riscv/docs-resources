@@ -1,0 +1,134 @@
+= Normative Rules
+:doctype: book
+:toc: left
+:toclevels: 2
+:data-uri:
+:source-highlighter: rouge
+
+ifdef::backend-html5[]
+++++
+<style>table.norm-rules > tbody > tr > td:first-child { overflow-wrap: anywhere; }</style>
+++++
+endif::[]
+
+3 Normative Rules
+
+== Chapter
+
+3 Normative Rules
+
+=== Section
+
+3 Normative Rules
+
+[.norm-rules,cols="1,4",options="header",separator=¦]
+|====
+¦Name ¦Text
+
+¦[[tall:many-rows]]link:tall-table.html#norm:tall:many-rows[tall:many-rows]
+a¦:external-xrefs-url: tall-table.html
+
+[cols="1,1",options="header",separator=|]
+|===
+|Name|Color
+
+
+|Name1|Color1
+|Name2|Color2
+|Name3|Color3
+|Name4|Color4
+|Name5|Color5
+|Name6|Color6
+|Name7|Color7
+|Name8|Color8
+|Name9|Color9
+|Name10|Color10
+|Name11|Color11
+|Name12|Color12
+|Name13|Color13
+|Name14|Color14
+|Name15|Color15
+|Name16|Color16
+|Name17|Color17
+|Name18|Color18
+|Name19|Color19
+|Name20|Color20
+|===
+
+¦tall:many-rows (continued)
+a¦:external-xrefs-url: tall-table.html
+
+[cols="1,1",options="header",separator=|]
+|===
+|Name|Color
+
+
+|Name21|Color21
+|Name22|Color22
+|Name23|Color23
+|Name24|Color24
+|Name25|Color25
+|Name26|Color26
+|Name27|Color27
+|Name28|Color28
+|Name29|Color29
+|Name30|Color30
+|===
+
+¦[[tall:row-span]]link:tall-table.html#norm:tall:row-span[tall:row-span]
+a¦:external-xrefs-url: tall-table.html
+
+[cols="1,1,1",options="header",separator=|]
+|===
+|Group|Name|Color
+
+
+.12+|Alpha|A1|X1
+|A2|X2
+|A3|X3
+|A4|X4
+|A5|X5
+|A6|X6
+|A7|X7
+|A8|X8
+|A9|X9
+|A10|X10
+|A11|X11
+|A12|X12
+
+|===
+
+¦tall:row-span (continued)
+a¦:external-xrefs-url: tall-table.html
+
+[cols="1,1,1",options="header",separator=|]
+|===
+|Group|Name|Color
+
+
+.12+|Beta|B1|X1
+|B2|X2
+|B3|X3
+|B4|X4
+|B5|X5
+|B6|X6
+|B7|X7
+|B8|X8
+|B9|X9
+|B10|X10
+|B11|X11
+|B12|X12
+
+|Single|C1|D1
+|Other|C2|D2
+|===
+
+¦[[tall:short]]link:tall-table.html#norm:tall:short[tall:short]
+a¦:external-xrefs-url: tall-table.html
+
+[cols="1,1",separator=|]
+|===
+|X|Y
+|===
+
+|====

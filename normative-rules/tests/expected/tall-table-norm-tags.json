@@ -1,0 +1,33 @@
+{
+  "tags": {
+    "norm:tall:many-rows": "[cols=\"1,1\",options=\"header\",separator=|]\n|===\n|Name|Color\n\n|Name1|Color1\n|Name2|Color2\n|Name3|Color3\n|Name4|Color4\n|Name5|Color5\n|Name6|Color6\n|Name7|Color7\n|Name8|Color8\n|Name9|Color9\n|Name10|Color10\n|Name11|Color11\n|Name12|Color12\n|Name13|Color13\n|Name14|Color14\n|Name15|Color15\n|Name16|Color16\n|Name17|Color17\n|Name18|Color18\n|Name19|Color19\n|Name20|Color20\n|Name21|Color21\n|Name22|Color22\n|Name23|Color23\n|Name24|Color24\n|Name25|Color25\n|Name26|Color26\n|Name27|Color27\n|Name28|Color28\n|Name29|Color29\n|Name30|Color30\n|===",
+    "norm:tall:row-span": "[cols=\"1,1,1\",options=\"header\",separator=|]\n|===\n|Group|Name|Color\n\n.12+|Alpha|A1|X1\n|A2|X2\n|A3|X3\n|A4|X4\n|A5|X5\n|A6|X6\n|A7|X7\n|A8|X8\n|A9|X9\n|A10|X10\n|A11|X11\n|A12|X12\n\n.12+|Beta|B1|X1\n|B2|X2\n|B3|X3\n|B4|X4\n|B5|X5\n|B6|X6\n|B7|X7\n|B8|X8\n|B9|X9\n|B10|X10\n|B11|X11\n|B12|X12\n\n|Single|C1|D1\n|Other|C2|D2\n|===",
+    "norm:tall:short": "[cols=\"1,1\",separator=|]\n|===\n|X|Y\n|==="
+  },
+  "sections": {
+    "title": "",
+    "id": "",
+    "children": [
+      {
+        "title": "Chapter",
+        "id": "_chapter",
+        "level": 1,
+        "children": [
+          {
+            "title": "Section",
+            "id": "_section",
+            "level": 2,
+            "children": [],
+            "tags": [
+              "norm:tall:many-rows",
+              "norm:tall:row-span",
+              "norm:tall:short"
+            ]
+          }
+        ],
+        "tags": []
+      }
+    ],
+    "tags": []
+  }
+}
