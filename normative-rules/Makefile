@@ -96,8 +96,11 @@ $(TALL_NORM_RULES_PDF_ADOC): $(TALL_NORM_TAGS) $(CREATE_NORM_RULE_TOOL)
 	$(RUN) python3 $(CREATE_NORM_RULE_TOOL) --pdf -t $(TALL_NORM_TAGS) -tag2url $(TALL_NORM_TAGS) tall-table.html $@
 
 # The split tables must convert to PDF without warnings (a table cell taller than a page is truncated with an error).
-$(TALL_NORM_RULES_PDF): $(TALL_NORM_RULES_PDF_ADOC) $(EXTERNAL_XREFS)
-	$(RUN) env LANG=C.utf8 asciidoctor-pdf --trace --failure-level=WARN -r ./$(EXTERNAL_XREFS) $<
+# The estimate of the height of a table is fitted to the RISC-V PDF theme, so the test uses it (the container is mounted at normative-rules).
+$(TALL_NORM_RULES_PDF): $(TALL_NORM_RULES_PDF_ADOC) $(EXTERNAL_XREFS) $(wildcard ../themes/* ../fonts/*)
+	rm -rf $(BUILD_DIR)/themes $(BUILD_DIR)/fonts
+	cp -r ../themes ../fonts $(BUILD_DIR)
+	$(RUN) env LANG=C.utf8 asciidoctor-pdf --trace --failure-level=WARN -a pdf-theme=$(BUILD_DIR)/themes/riscv-pdf.yml -a pdf-fontsdir=$(BUILD_DIR)/fonts -r ./$(EXTERNAL_XREFS) $<
 
 # The normative rules must convert to HTML without warnings.
 $(NORM_RULES_HTML): $(NORM_RULES_ADOC) $(EXTERNAL_XREFS)
