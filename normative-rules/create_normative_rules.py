@@ -58,15 +58,21 @@ def fail(msg: str):
 # cut off in the PDF. With --pdf, the text of such a rule is split into parts, each in a row of the rule table. The
 # tables inside the text are split by rows, and each part keeps the header row of its table.
 #
-# The tool does not render the text, so it estimates the height of a part in lines of text: the lines of a cell are the
-# lines of its source and the lines that its long text wraps to, and a row is as tall as its tallest cell.
-# MAX_CELL_HEIGHT is the largest height of a part. It leaves a margin below the height of a page.
-MAX_CELL_HEIGHT = 55.0
-# Estimated characters in a line of a table that has the width of the text column of the rule table, and of a paragraph.
-TABLE_LINE_CHARS = 70
+# The tool does not render the text, so it estimates the height of a part in points: a row of a table is as tall as its
+# tallest cell (a line of text is LINE_HEIGHT points, and long text wraps to more lines) plus the padding of the row.
+# The constants are fitted to the heights of 65 tables and parts of tables of the ISA manual that Asciidoctor PDF rendered
+# with the RISC-V PDF theme. The estimate is within about 15% of the rendered height, except that it is lower for some tables
+# with cells that span rows.
+# Asciidoctor PDF cuts off a cell that is taller than a page. With the RISC-V PDF theme, the ISA manual builds with no cut
+# off cell for a MAX_CELL_HEIGHT up to 760 and has one for 800. MAX_CELL_HEIGHT leaves a margin for the error of the estimate.
+MAX_CELL_HEIGHT = 680.0
+LINE_HEIGHT = 12.0
+ROW_PADDING = 7.0
+# Tables with cells that span rows are up to 30% taller than the estimate of their rows.
+SPAN_FACTOR = 1.3
+# Estimated characters in a line of a table (all columns) in the text column of the rule table, and in a paragraph.
+TABLE_LINE_CHARS = 100
 TEXT_LINE_CHARS = 100
-# Height of the padding and border of a table row, in lines of text.
-ROW_PADDING = 0.6
 # A table with this number of lines or fewer is kept in whole when the tool cannot analyze it.
 UNPARSED_TABLE_LINES = 20
 
@@ -115,6 +121,21 @@ def _cells(line: str, sep: str) -> list[tuple[int, int]]:
     return [(c, r) for _, _, c, r in _separators(line, sep)]
 
 
+_MACRO = re.compile(r"\b[A-Za-z][\w-]*:(?:[\w.:/-]*)\[([^\]]*)\]")
+_XREF = re.compile(r"<<[^,>]*,?([^>]*)>>")
+_MARKUP = re.compile(r"[*_`#+^~\\]|\{[^}]*\}")
+
+
+def _rendered_length(line: str) -> int:
+    """Return the estimated number of characters that a line of AsciiDoc source shows.
+
+    An inline macro (e.g., insn:addi[]) shows its name, and the markup of the formatting shows nothing.
+    """
+    line = _XREF.sub(lambda m: m[1] or "xxxx", line)
+    line = _MACRO.sub(lambda m: m[0].split(":", 1)[1].split("[", 1)[0] + m[1], line)
+    return len(_MARKUP.sub("", line).strip())
+
+
 def _wrapped(text: list[str], chars: float) -> float:
     """Return the estimated number of lines of the text of a cell, with each line wrapped to chars characters."""
     lines = 0.0
@@ -123,7 +144,7 @@ def _wrapped(text: list[str], chars: float) -> float:
         if not ln.strip():
             blank = True
             continue
-        lines += (0.5 if blank and lines else 0) + max(1, -(-len(ln.strip()) // max(1, int(chars))))
+        lines += (0.5 if blank and lines else 0) + max(1, -(-_rendered_length(ln) // max(1, int(chars))))
         blank = False
     return lines
 
@@ -173,11 +194,11 @@ def _group_height(rows: list[list[str]], sep: str, weights: list[float]) -> floa
             width = sum(weights[cell.column:cell.column + cell.cols]) or weights[-1]
             cell_height = _wrapped(cell.text, TABLE_LINE_CHARS * width / total)
             if cell.rows > 1:
-                span_height = max(span_height, cell_height + ROW_PADDING * cell.rows)
+                span_height = max(span_height, cell_height * LINE_HEIGHT + ROW_PADDING * cell.rows)
             else:
                 row_height = max(row_height, cell_height)
-        height += row_height + ROW_PADDING
-    return max(height, span_height)
+        height += row_height * LINE_HEIGHT + ROW_PADDING
+    return max(height, span_height) * (SPAN_FACTOR if span_height else 1)
 
 
 def split_tall_tables(name: str, text: str) -> list[str]:
@@ -210,7 +231,7 @@ def split_tall_tables(name: str, text: str) -> list[str]:
     segments.append((rest, "", []))
     # Keep the text in whole if it is short enough.
     try:
-        height = sum(_wrapped(r, TEXT_LINE_CHARS) + (_table_height(a, b) if b else 0) for r, a, b in segments)
+        height = sum(_wrapped(r, TEXT_LINE_CHARS) * LINE_HEIGHT + (_table_height(a, b) if b else 0) for r, a, b in segments)
     except _TableError:
         height = MAX_CELL_HEIGHT + 1
     if height <= MAX_CELL_HEIGHT:
